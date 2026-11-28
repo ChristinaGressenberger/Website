@@ -1,0 +1,688 @@
+{
+  "version": "0.0.1",
+  "operations": [
+    {
+      "intent": "folder/create",
+      "_ref": "portfolio",
+      "resourceIdentifier": "portfolio",
+      "language": "de",
+      "name": "Portfolio",
+      "shapeIdentifier": "folder",
+      "tree": {
+        "parentId": "6b0a9e9fc6425ff6142969df"
+      }
+    },
+    {
+      "intent": "folder/create",
+      "_ref": "workshops",
+      "resourceIdentifier": "workshops",
+      "language": "de",
+      "name": "Workshops",
+      "shapeIdentifier": "folder",
+      "tree": {
+        "parentId": "6b0a9e9fc6425ff6142969df"
+      }
+    },
+    {
+      "intent": "product/create",
+      "_ref": "interior-design",
+      "resourceIdentifier": "interior-design",
+      "language": "de",
+      "name": "Interior Design",
+      "shapeIdentifier": "portfolio-item",
+      "vatTypeId": "6b0a9e9fc6425ff6142969e0",
+      "tree": {
+        "parentId": "{{portfolio}}"
+      },
+      "components": [
+        {
+          "componentId": "title",
+          "singleLine": {
+            "text": "Interior|Design"
+          }
+        },
+        {
+          "componentId": "hero-image",
+          "images": [
+            {
+              "key": "gressenberger/26/10/28/c2827e75/interior-design-hero.jpg",
+              "altText": "Interior Design"
+            }
+          ]
+        },
+        {
+          "componentId": "lead",
+          "singleLine": {
+            "text": "So wie wir Räume gestalten, prägen sie unser Leben. Sie beeinflussen unser Wohlbefinden, unsere Gesundheit und unseren Alltag — und schaffen Raum für Erfolg, Zufriedenheit und persönliche Entwicklung."
+          }
+        },
+        {
+          "componentId": "body",
+          "richText": {
+            "html": [
+              "<p>Ein gutes Interior Design spiegelt die Menschen wider, die darin leben oder arbeiten. Es greift den Charakter eines Raumes auf, spielt mit seinem Charme und entwickelt daraus Lösungen, die schön, persönlich und praktisch sind.</p>",
+              "<p>Ob kleine Nische im Haus, einzelner Raum, gesamtes Wohnkonzept oder Interior Branding für dein Unternehmen – im Rahmen deiner budgetären Möglichkeiten finden wir heraus, was zu dir passt und du wirklich brauchst.</p>",
+              "<p>Manchmal reicht bereits ein Beratungsgespräch für konkrete Impulse, manchmal macht es aber Sinn bereits vor oder während des Hausbaus oder Umbaus als Sparringpartnerin zu begleiten – etwa bei der Optimierung eines Grundrisses, Lichtplanung, Materialauswahl, Küchenplanung oder gestalterischen Entscheidungen bis hin zum finalen Feinschliff.</p>",
+              "<p>Ergänzend biete ich Interior Design Workshops an, in denen ich Grundlagen der Raumgestaltung weitergebe und gemeinsam mit den TeilnehmerInnen persönliche Moodboards entwickle.</p>",
+              "<blockquote>„Atmosphäre entsteht nicht zufällig. Sie ist das Ergebnis durchdachter Gestaltung – und spürbar, wenn sich ein Raum vertraut anfühlt.“</blockquote>"
+            ]
+          }
+        },
+        {
+          "componentId": "tags",
+          "richText": {
+            "html": [
+              "<p>RAUMGESTALTUNG &amp; BERATUNG</p>",
+              "<p>INTERIOR BRANDING</p>",
+              "<p>WORKSHOPS</p>"
+            ]
+          }
+        },
+        {
+          "componentId": "banner",
+          "images": [
+            {
+              "key": "gressenberger/26/10/28/9f8a7bde/interior-design-banner.jpg",
+              "altText": "Interior Design Detail"
+            }
+          ]
+        },
+        {
+          "componentId": "gallery-left",
+          "images": [
+            {
+              "key": "gressenberger/26/10/28/193055f3/interior-design-gallery-1.jpg",
+              "altText": "Interior Design Möbel"
+            }
+          ]
+        },
+        {
+          "componentId": "gallery-right",
+          "images": [
+            {
+              "key": "gressenberger/26/10/28/a2563971/interior-design-gallery-2.jpg",
+              "altText": "Interior Design Materialauswahl"
+            },
+            {
+              "key": "gressenberger/26/10/28/60baf864/interior-design-gallery-3.jpg",
+              "altText": "Interior Design Küche"
+            }
+          ]
+        },
+        {
+          "componentId": "card-title",
+          "singleLine": {
+            "text": "Interior|Design."
+          }
+        },
+        {
+          "componentId": "card-image",
+          "images": [
+            {
+              "key": "gressenberger/26/10/28/60a3c9dd/interior-kitchen.jpg",
+              "altText": "Interior Design"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "sku": "interior-design",
+          "name": "Interior Design",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "intent": "product/create",
+      "_ref": "marketing",
+      "resourceIdentifier": "marketing",
+      "language": "de",
+      "name": "Marketing",
+      "shapeIdentifier": "portfolio-item",
+      "vatTypeId": "6b0a9e9fc6425ff6142969e0",
+      "tree": {
+        "parentId": "{{portfolio}}"
+      },
+      "components": [
+        {
+          "componentId": "title",
+          "singleLine": {
+            "text": "Marke-|ting"
+          }
+        },
+        {
+          "componentId": "hero-image",
+          "images": [
+            {
+              "key": "gressenberger/26/10/28/59c12eff/marketing-hero.jpg",
+              "altText": "Marketing"
+            }
+          ]
+        },
+        {
+          "componentId": "lead",
+          "singleLine": {
+            "text": "Eine starke Marke zeigt, wofür Menschen oder Unternehmen stehen, was sie besonders macht oder wohin sie sich entwickeln möchten."
+          }
+        },
+        {
+          "componentId": "body",
+          "richText": {
+            "html": [
+              "<p>Ich entwickle und schärfe Marken – gemeinsam mit Menschen, die klarer erkennen möchten, was sie oder ihr Unternehmen wirklich ausmacht: Stärken, Werte, Haltung und die ganz eigene Markenpersönlichkeit.</p>",
+              "<p>Eine starke Marke gibt Orientierung. Sie schafft Klarheit für zukünftige Entscheidungen, macht sichtbar, wofür du stehst, wohin du dich entwickeln möchtest und spricht genau jene Menschen an, die wirklich zu dir passen.</p>",
+              "<p>Diese Markenidentität können wir gemeinsam kreieren und weiterdenken – visuell im Rahmen einer unverwechselbaren Corporate Identity oder räumlich in der Gestaltung deiner Geschäftsräumlichkeiten. So wird deine Marke nicht nur sichtbar, sondern auch spürbar.</p>",
+              "<p>Marketing braucht dabei nicht immer ein Unternehmen. Manchmal beginnt es bei dir selbst: damit du besser verstehst, wo deine Stärken liegen, was dich besonders macht und wie du beruflich wachsen kannst.</p>",
+              "<blockquote>„Marke beginnt mit Klarheit – darüber, wer man ist, was man kann und wofür man wahrgenommen werden möchte.“</blockquote>"
+            ]
+          }
+        },
+        {
+          "componentId": "tags",
+          "richText": {
+            "html": [
+              "<p>MARKENSTRATEGIE</p>",
+              "<p>CORPORATE DESIGN</p>",
+              "<p>MARKENKOMMUNIKATION</p>",
+              "<p>PERSONAL BRANDING</p>"
+            ]
+          }
+        },
+        {
+          "componentId": "card-title",
+          "singleLine": {
+            "text": "Marke-|ting."
+          }
+        },
+        {
+          "componentId": "card-image",
+          "images": [
+            {
+              "key": "gressenberger/26/10/28/63c160b9/marketing-portrait.jpg",
+              "altText": "Marketing"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "sku": "marketing",
+          "name": "Marketing",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "intent": "product/create",
+      "_ref": "fine-art-painting",
+      "resourceIdentifier": "fine-art-painting",
+      "language": "de",
+      "name": "Fine Art Painting",
+      "shapeIdentifier": "portfolio-item",
+      "vatTypeId": "6b0a9e9fc6425ff6142969e0",
+      "tree": {
+        "parentId": "{{portfolio}}"
+      },
+      "components": [
+        {
+          "componentId": "title",
+          "singleLine": {
+            "text": "Fine Art|Painting"
+          }
+        },
+        {
+          "componentId": "hero-image",
+          "images": [
+            {
+              "key": "gressenberger/26/10/28/971b88d2/fine-art-hero.jpg",
+              "altText": "Fine Art Painting"
+            }
+          ]
+        },
+        {
+          "componentId": "lead",
+          "singleLine": {
+            "text": "Kunst gibt Gefühlen, Gedanken und Geschichten eine Form. Sie schafft Raum für Ausdruck, Persönlichkeit und Verbindung – und macht sichtbar, was oft schwer in Worte zu fassen ist."
+          }
+        },
+        {
+          "componentId": "body",
+          "richText": {
+            "html": [
+              "<p>Seit meiner Kindheit male ich – auf großen Leinwänden und kleinen Formaten, farbenfroh oder reduziert, alleine oder manchmal mit kleinen oder großen helfenden Händen. Ich liebe die Freiheit im Tun: nicht zu wissen, was entsteht, zu experimentieren und zu kreieren. Und das Vertrauen, den Prozess wirken zu lassen.</p>",
+              "<p>Manchmal sucht sich ein Bild seinen Platz. Manchmal braucht ein Platz aber auch ein individuell dafür gestaltetes Bild. So entstehen freie Arbeiten ebenso wie persönliche Auftragswerke – Bilder, die Räume das gewisse Etwas geben, Geschichten erzählen und eine besondere Stimmung schaffen.</p>",
+              "<p>Mit meinem Konzept „YOUR ART“ kannst du sogar Teil deines eigenen Kunstwerkes werden. Mit bis zu fünf Personen jeden Alters male ich gemeinsam. Es braucht keine Vorkenntnisse, sondern nur Freude am Ausdruck und den richtigen Rahmen. Das Ergebnis ist eure Geschichte – übersetzt in ein Bild, das euch zuhause an einem besonderen Platz jeden Tag Freude bereiten darf.</p>",
+              "<p>Dieses Konzept biete ich auch für Unternehmensteams an, wo nicht nur das Malen sondern die Auseinandersetzung mit der Unternehmensidentität und der Entstehungsprozess im Mittelpunkt steht.</p>",
+              "<blockquote>„Wo Kunst einzieht, beginnt der Raum zu erzählen.“</blockquote>"
+            ]
+          }
+        },
+        {
+          "componentId": "tags",
+          "richText": {
+            "html": [
+              "<p>AUFTRAGSARBEITEN</p>",
+              "<p>AUSSTELLUNGEN</p>",
+              "<p>„YOUR ART“ =&gt; /your-art/</p>",
+              "<p>„BUSINESS ART“ =&gt; /business-art/</p>"
+            ]
+          }
+        },
+        {
+          "componentId": "gallery-left",
+          "images": [
+            {
+              "key": "gressenberger/26/10/28/23c63478/fine-art-gallery-1.jpg",
+              "altText": "Christina Gressenberger mit Gemälde"
+            },
+            {
+              "key": "gressenberger/26/10/28/74d09e46/fine-art-gallery-3.jpg",
+              "altText": "Abstrakte Malerei"
+            }
+          ]
+        },
+        {
+          "componentId": "gallery-right",
+          "images": [
+            {
+              "key": "gressenberger/26/10/28/c0e7edfb/fine-art-gallery-2.jpg",
+              "altText": "Farbenfrohe Malerei"
+            },
+            {
+              "key": "gressenberger/26/10/28/b93ff971/fine-art-gallery-4.jpg",
+              "altText": "Strukturierte Malerei"
+            }
+          ]
+        },
+        {
+          "componentId": "card-title",
+          "singleLine": {
+            "text": "Fine Art|Painting."
+          }
+        },
+        {
+          "componentId": "card-image",
+          "images": [
+            {
+              "key": "gressenberger/26/10/28/5d24d9d4/fine-art-painting.jpg",
+              "altText": "Fine Art Painting"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "sku": "fine-art-painting",
+          "name": "Fine Art Painting",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "intent": "product/create",
+      "_ref": "basic-homestyling",
+      "resourceIdentifier": "basic-homestyling",
+      "language": "de",
+      "name": "Basic Homestyling",
+      "shapeIdentifier": "workshop",
+      "vatTypeId": "6b0a9e9fc6425ff6142969e0",
+      "tree": {
+        "parentId": "{{workshops}}"
+      },
+      "components": [
+        {
+          "componentId": "title",
+          "singleLine": {
+            "text": "Basic|Home|Styling"
+          }
+        },
+        {
+          "componentId": "hero-image",
+          "images": [
+            {
+              "key": "gressenberger/26/10/28/193055f3/interior-design-gallery-1.jpg",
+              "altText": "Basic Homestyling Workshop"
+            }
+          ]
+        },
+        {
+          "componentId": "lead",
+          "singleLine": {
+            "text": "Nimm dir Zeit für dein Zuhause – und für dich."
+          }
+        },
+        {
+          "componentId": "body",
+          "richText": {
+            "html": [
+              "<p>Ein kurzer und knackiger Homestyling-Workshop für alle, die ihr Zuhause oder Teile davon verändern und persönlicher sowie stimmiger gestalten möchten.</p>",
+              "<p>Dein Zuhause soll ein Ort sein, an dem du dich rundum wirklich wohlfühlst, dich erholen und entfalten kannst.</p>",
+              "<p>In diesem Workshop nehmen wir uns Zeit, genau hinzusehen: Was gefällt mir? Was fehlt mir? Wo fühle ich mich wohl – und wo nicht? Und warum?</p>",
+              "<p>Du bekommst einen praxisnahen Einblick in die Grundlagen der Innenraumgestaltung und erfährst, wie Raumaufteilung, Farben, Materialien, Licht, Formen und Dekorationsmaterialien die Wirkung eines Raumes beeinflussen.</p>",
+              "<p>Vor allem aber geht es um dich und deinen persönlichen Wohnstil. Gemeinsam entdecken wir, welche Farben, Materialien, Formen und Stimmungen zu dir passen – und wie du diese in deinem Zuhause umsetzen kannst.</p>",
+              "<h2>Das erwartet dich:</h2>",
+              "<ul>\n<li>Inspiration &amp; praktische Interior-Tipps</li>\n<li>Auseinandersetzung mit deinem persönlichen Wohngefühl</li>\n<li>Übungen zur Entdeckung deines eigenen Stils</li>\n<li>Gestaltung deines persönlichen Moodboards</li>\n<li>Austausch, Kreativität &amp; neue Perspektiven</li>\n<li>Konkrete Gestaltungsideen und erste Schritte für eine räumliche Veränderung</li>\n</ul>",
+              "<h2>Was du mitnimmst?</h2>",
+              "<p>Nicht nur ein schönes Moodboard, sondern ein klareres Gefühl dafür, was dein Zuhause braucht und wo du ansetzen kannst. Du gehst mit konkreten Ideen nach Hause und weißt, welche Veränderungen du Schritt für Schritt angehen kannst. Du musst nicht alles neu machen. Du musst nur wissen, was zu dir gehört. Denn: Weniger ist meistens mehr.</p>",
+              "<h2>Für wen ist der Workshop?</h2>",
+              "<p>Grundsätzlich für alle, die Lust auf Interior, Kreativität und Veränderung haben. ;) Besonders aber, wenn du …</p>",
+              "<ul>\n<li>dein Zuhause oder einen Raum verändern möchtest, aber nicht weißt, wo du anfangen sollst.</li>\n<li>viele Ideen hast, dich nicht entscheiden kannst und dir ein roter Faden fehlt.</li>\n<li>herausfinden möchtest, welcher Wohnstil wirklich zu dir passt.</li>\n<li>und Lust auf Inspiration und neue Perspektiven hast.</li>\n</ul>",
+              "<p class=\"text-emphasis\">Du musst nur Lust darauf haben, dein Zuhause einmal mit anderen Augen zu betrachten.</p>"
+            ]
+          }
+        },
+        {
+          "componentId": "eyebrow",
+          "singleLine": {
+            "text": "Dein Zuhause. Dein Stil. Dein Gefühl"
+          }
+        },
+        {
+          "componentId": "dates",
+          "richText": {
+            "html": [
+              "<p>19. Oktober 2026 – 18–21 Uhr, Obergoggitsch<br>22. Oktober 2026 – 18–21 Uhr, Graz<br>7. November 2026 – 9–12 Uhr, Obergoggitsch<br>21. November 2026 – 9–12 Uhr, Graz</p>"
+            ]
+          }
+        },
+        {
+          "componentId": "workshop-title",
+          "singleLine": {
+            "text": "Interior Design"
+          }
+        },
+        {
+          "componentId": "workshop-sub",
+          "singleLine": {
+            "text": "Basic Homestyling"
+          }
+        },
+        {
+          "componentId": "workshop-info",
+          "singleLine": {
+            "text": "Termine ab November 2026"
+          }
+        },
+        {
+          "componentId": "workshop-cta",
+          "singleLine": {
+            "text": "hier Anmelden"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "sku": "basic-homestyling",
+          "name": "Basic Homestyling",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "intent": "product/create",
+      "_ref": "your-art",
+      "resourceIdentifier": "your-art",
+      "language": "de",
+      "name": "Your Art",
+      "shapeIdentifier": "workshop",
+      "vatTypeId": "6b0a9e9fc6425ff6142969e0",
+      "tree": {
+        "parentId": "{{workshops}}"
+      },
+      "components": [
+        {
+          "componentId": "title",
+          "singleLine": {
+            "text": "Your|Art"
+          }
+        },
+        {
+          "componentId": "hero-image",
+          "images": [
+            {
+              "key": "gressenberger/26/10/28/27508418/your-art-hero.jpg",
+              "altText": "Your Art Workshop"
+            }
+          ]
+        },
+        {
+          "componentId": "lead",
+          "singleLine": {
+            "text": "Your Art Workshop"
+          }
+        },
+        {
+          "componentId": "body",
+          "richText": {
+            "html": [
+              "<p>Wenn du etwas Besonderes für dein Zuhause haben möchtest und gerne selbst malst und gestaltest, dann ist mein Projekt „Your Art“ genau das Richtige für dich/euch.</p>",
+              "<p>Mit „Your Art“ male ich mit bis zu fünf Personen jeden Alters gemeinsam. Entweder nur mit Kindern, mit einer einzelnen Person oder einer ganzen Familie.</p>",
+              "<p>Wir konzipieren zusammen – denn es ist wichtig zu wissen, welche Wand euer Kunstwerk schmücken und in welchem farblichen Rahmen es sich bewegen soll.</p>",
+              "<p>Es braucht keine Vorkenntnisse, sondern nur Freude am Ausdruck und den richtigen Rahmen.</p>",
+              "<p>Ihr lernt Grundlagen der Malerei und bekommt je nach Bedarf Anleitung und Inspiration bei der Gestaltung. Das Ergebnis ist eure Geschichte – übersetzt in ein Bild, das euch zuhause jeden Tag Freude bereiten darf.</p>",
+              "<p>Ich bin selbst immer ganz begeistert, welche wunderschönen Projekte dabei entstehen.</p>",
+              "<p>Meldet euch einfach bei mir und wir vereinbaren zusammen einen Termin für die Planung und den Malworkshop!</p>"
+            ]
+          }
+        },
+        {
+          "componentId": "workshop-title",
+          "singleLine": {
+            "text": "Your Art"
+          }
+        },
+        {
+          "componentId": "workshop-sub",
+          "singleLine": {
+            "text": "Family / Kids / Friends|Workshop"
+          }
+        },
+        {
+          "componentId": "workshop-info",
+          "singleLine": {
+            "text": "Dauer: ca. 3–4 Stunden|individuell zu vereinbaren"
+          }
+        },
+        {
+          "componentId": "workshop-cta",
+          "singleLine": {
+            "text": "hier Anfragen"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "sku": "your-art",
+          "name": "Your Art",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "intent": "product/create",
+      "_ref": "business-art",
+      "resourceIdentifier": "business-art",
+      "language": "de",
+      "name": "Business Art",
+      "shapeIdentifier": "workshop",
+      "vatTypeId": "6b0a9e9fc6425ff6142969e0",
+      "tree": {
+        "parentId": "{{workshops}}"
+      },
+      "components": [
+        {
+          "componentId": "title",
+          "singleLine": {
+            "text": "Business|Art"
+          }
+        },
+        {
+          "componentId": "hero-image",
+          "images": [
+            {
+              "key": "gressenberger/26/10/28/fe78cdd5/business-art-hero.jpg",
+              "altText": "Business Art Workshop"
+            }
+          ]
+        },
+        {
+          "componentId": "lead",
+          "singleLine": {
+            "text": "Teambuilding &|Identity Workshop"
+          }
+        },
+        {
+          "componentId": "body",
+          "richText": {
+            "html": [
+              "<p>Was macht euch als Unternehmen aus? Was verbindet euch als Team – und wie könnte eure gemeinsame Identität in einem Bild sichtbar werden?</p>",
+              "<p>Bei meinem Projekt „Business Art“ wird Unternehmensidentität kreativ erlebbar. In einem gemeinsamen Teambuilding-Workshop setzt ihr euch mit eurer Marke, euren Werten, eurer Geschichte und dem auseinander, was euch als Team einzigartig macht – und dabei entsteht euer Bild.</p>",
+              "<p>Gemeinsam entwickeln wir eine Bildidee, die eure Identität aufgreift und in Farben, Formen und Strukturen übersetzt. Welche Werte sind euch wichtig? Was treibt euch an? Was verbindet euch? Wo wollt ihr hin? Und welche Geschichte möchtet ihr als Team erzählen?</p>",
+              "<p>Der kreative Prozess wird dabei selbst zum Teambuilding: gemeinsam entwickeln, ausprobieren, Entscheidungen treffen, Perspektiven teilen und etwas Neues entstehen lassen.</p>",
+              "<p>Es sind keine künstlerischen Vorkenntnisse notwendig. Ich gebe euch den richtigen Rahmen, begleite den Prozess und unterstütze euch mit Impulsen und Grundlagen aus der Malerei.</p>",
+              "<p>Ihr bringt eure Ideen, eure Perspektiven und eure Lust am gemeinsamen Gestalten mit.</p>",
+              "<p>Am Ende steht ein einzigartiges Kunstwerk, das eure Unternehmensidentität sichtbar macht – und gleichzeitig an den gemeinsamen Prozess erinnert. Ein Bild, das nicht nur an der Wand hängt, sondern für euch als Team steht.</p>"
+            ]
+          }
+        },
+        {
+          "componentId": "workshop-title",
+          "singleLine": {
+            "text": "Business Art"
+          }
+        },
+        {
+          "componentId": "workshop-sub",
+          "singleLine": {
+            "text": "Team Building"
+          }
+        },
+        {
+          "componentId": "workshop-info",
+          "singleLine": {
+            "text": "individuell zu vereinbaren"
+          }
+        },
+        {
+          "componentId": "workshop-cta",
+          "singleLine": {
+            "text": "hier Anfragen"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "sku": "business-art",
+          "name": "Business Art",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "intent": "item/create",
+      "_ref": "home",
+      "resourceIdentifier": "home",
+      "language": "de",
+      "name": "Home",
+      "shapeIdentifier": "home",
+      "tree": {
+        "parentId": "6b0a9e9fc6425ff6142969df"
+      },
+      "components": [
+        {
+          "componentId": "portfolio-items",
+          "itemRelations": {
+            "itemIds": [
+              "{{interior-design}}",
+              "{{fine-art-painting}}",
+              "{{marketing}}"
+            ]
+          }
+        },
+        {
+          "componentId": "intro-title",
+          "singleLine": {
+            "text": "Christina Gressenberger,"
+          }
+        },
+        {
+          "componentId": "intro-titles",
+          "singleLine": {
+            "text": "MA BA MSc"
+          }
+        },
+        {
+          "componentId": "intro-text",
+          "richText": {
+            "html": [
+              "<p>Gestaltung wird für mich dann besonders, wenn sie etwas über die Menschen dahinter erzählt. Deshalb verbinde ich meine Leidenschaft für Kunst und Design mit meinem Wissen über Marken, Marketing und Persönlichkeit. Daraus entstehen individuelle Räume, Bilder und Konzepte, die nicht nur schön aussehen, sondern sich auch wirklich stimmig anfühlen.</p>",
+              "<p>Seit mehr als 15 Jahren unterstütze ich Unternehmen dabei, ihre Identität zu finden, zu schärfen und nach außen sichtbar zu machen. Gleichzeitig gestalte ich private Räume und persönliche Kunstwerke, die genau zu den Menschen passen, für die sie entstehen.</p>"
+            ]
+          }
+        },
+        {
+          "componentId": "intro-quote",
+          "singleLine": {
+            "text": "„Design formt Identität – Kunst und Raum machen sie erlebbar.“"
+          }
+        },
+        {
+          "componentId": "portfolio-quote",
+          "singleLine": {
+            "text": "„Trust the process of creativity“"
+          }
+        },
+        {
+          "componentId": "workshops-quote",
+          "singleLine": {
+            "text": "„Kreativität beginnt dort wo wir ins Tun kommen“"
+          }
+        },
+        {
+          "componentId": "about-text",
+          "richText": {
+            "html": [
+              "<p>Ich bin kreativ, stilsicher, genau, offen und unkompliziert – und weiß heute ziemlich gut, was zu mir passt und was ich will.</p>",
+              "<p>Ich bin östlich von Graz zuhause – gemeinsam mit meinem Mann, unseren drei Kindern, einem kleinen Münsterländer-Mischling und einem kleinen Haufen glücklicher Hühner.</p>",
+              "<p>Ich liebe die Natur, Sport, Kleidung, Architektur, Möbel und eigentlich alles, was schön aussieht und ein bisschen aus der Reihe tanzt. Ich mag Dinge mit Charakter und dem gewissen Etwas – Dinge, die auffallen und nicht aussehen wie alles andere. Mein Zugang: Weniger und dafür Besonders ist mehr.</p>",
+              "<p>Ich habe viel ausprobiert, gelernt und gemacht – und genau das ist heute meine Basis: ein Bachelorstudium in Marketing &amp; Sales Management, ein Masterstudium in Sales Management, ein Masterstudium in Wirtschaftspädagogik und eine Ausbildung zur Konditormeisterin. Eine Mischung aus Strategie, Kommunikation, Gestaltung, Handwerk und einer großen Liebe zum Detail. Man könnte sagen: Ich kann Konzepte entwickeln und Torten gerade einstreichen. ;)</p>",
+              "<p>Beruflich bringe ich rund 17 Jahre Agenturerfahrung als Projektleiterin und Consultant unter anderem bei moodley brand identity und look! design mit: von Eventmanagement über Markenentwicklung und Branding bis hin zu Interior Design und allem, was Unternehmen, Marken und Räumen mehr Persönlichkeit gibt.</p>",
+              "<p>Und nun freue ich mich auf eure kleinen und großen Projekte – und darauf, dass sie hier schon bald ihren Platz finden.</p>"
+            ]
+          }
+        },
+        {
+          "componentId": "about-quote",
+          "singleLine": {
+            "text": "„Wähle einen Beruf, den du liebst, und du brauchst nie wieder zu arbeiten“"
+          }
+        },
+        {
+          "componentId": "about-quote-author",
+          "singleLine": {
+            "text": "Konfuzius"
+          }
+        },
+        {
+          "componentId": "contact-name",
+          "singleLine": {
+            "text": "Christina Gressenberger, MA BA MSc"
+          }
+        },
+        {
+          "componentId": "contact-phone",
+          "singleLine": {
+            "text": "+43 680 33 170 25"
+          }
+        },
+        {
+          "componentId": "contact-email",
+          "singleLine": {
+            "text": "christina@gressenberger.art"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,10 @@ on:
   push:
     branches: ["main"]
 
+  # Triggered by the Crystallize publish webhook (POST /repos/<repo>/dispatches)
+  repository_dispatch:
+    types: [crystallize-publish]
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -31,13 +35,26 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v5
+      - name: Build
+        run: npm run build
+        env:
+          CRYSTALLIZE_TENANT_IDENTIFIER: ${{ vars.CRYSTALLIZE_TENANT_IDENTIFIER }}
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
+          # Upload the static Next.js export
+          path: './out'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

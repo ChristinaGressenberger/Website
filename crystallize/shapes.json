@@ -1,0 +1,201 @@
+{
+  "version": "0.0.1",
+  "operations": [
+    {
+      "intent": "shape/upsert",
+      "identifier": "folder",
+      "name": "Folder",
+      "type": "folder",
+      "components": []
+    },
+    {
+      "intent": "shape/upsert",
+      "identifier": "portfolio-item",
+      "name": "Portfolio item",
+      "type": "product",
+      "components": [
+        {
+          "id": "title",
+          "name": "Title (| = line break)",
+          "type": "singleLine"
+        },
+        {
+          "id": "tags",
+          "name": "Tags (one per line, 'Label => /path/' for a link)",
+          "type": "richText"
+        },
+        {
+          "id": "hero-image",
+          "name": "Hero image",
+          "type": "images"
+        },
+        {
+          "id": "lead",
+          "name": "Lead (| = line break)",
+          "type": "singleLine"
+        },
+        {
+          "id": "body",
+          "name": "Body",
+          "type": "richText"
+        },
+        {
+          "id": "banner",
+          "name": "Banner image",
+          "type": "images"
+        },
+        {
+          "id": "gallery-left",
+          "name": "Gallery left",
+          "type": "images"
+        },
+        {
+          "id": "gallery-right",
+          "name": "Gallery right",
+          "type": "images"
+        },
+        {
+          "id": "card-title",
+          "name": "Portfolio card title (| = line break)",
+          "type": "singleLine"
+        },
+        {
+          "id": "card-image",
+          "name": "Portfolio card image",
+          "type": "images"
+        }
+      ]
+    },
+    {
+      "intent": "shape/upsert",
+      "identifier": "workshop",
+      "name": "Workshop",
+      "type": "product",
+      "components": [
+        {
+          "id": "title",
+          "name": "Title (| = line break)",
+          "type": "singleLine"
+        },
+        {
+          "id": "hero-image",
+          "name": "Hero image",
+          "type": "images"
+        },
+        {
+          "id": "eyebrow",
+          "name": "Eyebrow",
+          "type": "singleLine"
+        },
+        {
+          "id": "lead",
+          "name": "Lead (| = line break)",
+          "type": "singleLine"
+        },
+        {
+          "id": "body",
+          "name": "Body",
+          "type": "richText"
+        },
+        {
+          "id": "dates",
+          "name": "Dates",
+          "type": "richText"
+        },
+        {
+          "id": "workshop-title",
+          "name": "Card title",
+          "type": "singleLine"
+        },
+        {
+          "id": "workshop-sub",
+          "name": "Card subtitle (| = line break)",
+          "type": "singleLine"
+        },
+        {
+          "id": "workshop-info",
+          "name": "Card info (| = line break)",
+          "type": "singleLine"
+        },
+        {
+          "id": "workshop-cta",
+          "name": "Card button text",
+          "type": "singleLine"
+        }
+      ]
+    },
+    {
+      "intent": "shape/upsert",
+      "identifier": "home",
+      "name": "Home page",
+      "type": "document",
+      "components": [
+        {
+          "id": "portfolio-items",
+          "name": "Portfolio items on home page (order = display order, alternating left/right)",
+          "type": "itemRelations"
+        },
+        {
+          "id": "intro-title",
+          "name": "Intro title",
+          "type": "singleLine"
+        },
+        {
+          "id": "intro-titles",
+          "name": "Intro titles (MA BA MSc)",
+          "type": "singleLine"
+        },
+        {
+          "id": "intro-text",
+          "name": "Intro text",
+          "type": "richText"
+        },
+        {
+          "id": "intro-quote",
+          "name": "Intro quote",
+          "type": "singleLine"
+        },
+        {
+          "id": "portfolio-quote",
+          "name": "Portfolio quote",
+          "type": "singleLine"
+        },
+        {
+          "id": "workshops-quote",
+          "name": "Workshops quote",
+          "type": "singleLine"
+        },
+        {
+          "id": "about-text",
+          "name": "About text",
+          "type": "richText"
+        },
+        {
+          "id": "about-quote",
+          "name": "About quote",
+          "type": "singleLine"
+        },
+        {
+          "id": "about-quote-author",
+          "name": "About quote author",
+          "type": "singleLine"
+        },
+        {
+          "id": "contact-name",
+          "name": "Contact name",
+          "type": "singleLine"
+        },
+        {
+          "id": "contact-phone",
+          "name": "Contact phone",
+          "type": "singleLine"
+        },
+        {
+          "id": "contact-email",
+          "name": "Contact email",
+          "type": "singleLine"
+        }
+      ]
+    }
+  ]
+}
