@@ -382,7 +382,7 @@ a.workshop-card:hover{ border-color: var(--coral); }
   padding: 0 .2rem 1rem;
 }
 .carousel-track::-webkit-scrollbar{ display:none; }
-.carousel-track.single{ justify-content:center; overflow-x: visible; }
+.carousel-track.fits{ justify-content:center; }
 .carousel-slide{
   flex: 0 0 calc((100% - 3.2rem) / 3);
   scroll-snap-align: start;
@@ -408,19 +408,19 @@ a.workshop-card:hover{ border-color: var(--coral); }
 }
 .carousel-btn{
   position:absolute;
-  top: calc(50% - 1.5rem);
+  top: calc(50% - 2.6rem);
   z-index: 1;
-  width: 2.8rem; height: 2.8rem;
-  border: 0; border-radius: 50%;
-  background: rgba(255,255,255,.9);
+  padding: 0 .6rem;
+  border: 0;
+  background: none;
   color: var(--coral);
-  font-size: 1.8rem; line-height: 1;
+  font-size: 5rem; line-height: 1;
   cursor: pointer;
-  box-shadow: 0 1px 6px rgba(0,0,0,.18);
+  text-shadow: 0 0 8px rgba(255,255,255,.9), 0 0 2px rgba(255,255,255,.9);
 }
-.carousel-btn.prev{ left: .6rem; }
-.carousel-btn.next{ right: .6rem; }
-.carousel-btn:hover{ background:#fff; }
+.carousel-btn.prev{ left: .4rem; }
+.carousel-btn.next{ right: .4rem; }
+.carousel-btn:hover{ opacity:.75; }
 @media (max-width: 720px){
   .carousel-slide{ flex-basis: 78%; }
   .project-title{ padding: 2rem 6% 1.5rem; }
