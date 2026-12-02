@@ -155,6 +155,27 @@ function toImg(i: CrystallizeImage): Img {
   };
 }
 
+const escapeHtml = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/**
+ * Body of a page as HTML. Accepts a paragraphCollection (portfolio items: each paragraph = optional
+ * title + text, rendered as <div class="copy-paragraph">) or a plain richText component (workshops).
+ */
+function bodyHtml(c?: CrystallizeComponent["content"]): string | undefined {
+  if (c?.paragraphs?.length) {
+    const out = c.paragraphs
+      .map((p) => {
+        const title = p.title?.text?.trim();
+        const text = join(p.body?.html).trim();
+        if (!title && !text) return "";
+        return `<div class="copy-paragraph">${title ? `<h2>${escapeHtml(title)}</h2>` : ""}${text}</div>`;
+      })
+      .join("");
+    return out || undefined;
+  }
+  return join(c?.html).trim() || undefined;
+}
+
 const join = (v?: string[] | string) => (Array.isArray(v) ? v.join("\n") : v ?? "");
 
 function mapDocument(seed: ServicePage, components: CrystallizeComponent[]): ServicePage {
@@ -186,7 +207,7 @@ function mapDocument(seed: ServicePage, components: CrystallizeComponent[]): Ser
     heroImage: heroImage ?? seed.heroImage,
     eyebrow: text("eyebrow") ?? seed.eyebrow,
     lead: text("lead") ?? seed.lead,
-    body: html("body") ?? seed.body,
+    body: bodyHtml(byId.get("body")) ?? seed.body,
     banner: images("banner")[0] ?? seed.banner,
     galleryLeft: images("gallery-left").length ? images("gallery-left") : seed.galleryLeft,
     galleryRight: images("gallery-right").length ? images("gallery-right") : seed.galleryRight,

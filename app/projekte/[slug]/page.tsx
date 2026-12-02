@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
         <section className="service-copy">
           {project.paragraphs.map((p, i) => (
-            <div key={i}>
+            <div key={i} className="copy-paragraph">
               {p.title && <h2>{p.title}</h2>}
               {p.html && <div dangerouslySetInnerHTML={{ __html: p.html }} />}
             </div>

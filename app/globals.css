@@ -362,6 +362,9 @@ a.workshop-card:hover{ border-color: var(--coral); }
   margin-bottom: 1.4rem;
 }
 .service-copy blockquote{ text-align:center; }
+/* paragraph-collection entries (portfolio items, projects): generous space between paragraphs */
+.service-copy .copy-paragraph{ margin-bottom: 2.6rem; }
+.service-copy .copy-paragraph:last-child{ margin-bottom: 0; }
 
 .gallery-banner{ padding: 1rem 0 0; }
 .gallery-banner img{ width:100%; border-radius: 1px; }

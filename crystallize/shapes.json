@@ -37,7 +37,7 @@
         {
           "id": "body",
           "name": "Body",
-          "type": "richText"
+          "type": "paragraphCollection"
         },
         {
           "id": "banner",
