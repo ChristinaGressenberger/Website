@@ -4,10 +4,6 @@ on:
   push:
     branches: ["main"]
 
-  # Triggered by the Crystallize publish webhook (POST /repos/<repo>/dispatches)
-  repository_dispatch:
-    types: [crystallize-publish]
-
   workflow_dispatch:
 
 permissions:
@@ -37,10 +33,6 @@ jobs:
           context: .
           platforms: linux/amd64
           push: true
-          # Content comes from Crystallize at build time, so never reuse cached layers
-          no-cache: true
-          build-args: |
-            CRYSTALLIZE_TENANT_IDENTIFIER=${{ vars.CRYSTALLIZE_TENANT_IDENTIFIER || 'gressenberger' }}
           tags: |
             ${{ env.IMAGE }}:latest
             ${{ env.IMAGE }}:${{ github.sha }}

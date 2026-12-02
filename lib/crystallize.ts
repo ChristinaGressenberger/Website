@@ -82,12 +82,14 @@ const QUERY = /* GraphQL */ `
   }
 `;
 
-// Next caches fetches between builds; a per-build query param guarantees fresh content.
-const BUILD = Date.now();
+// Content is fetched at request time; Next's data cache keeps each response for REVALIDATE seconds,
+// so Crystallize changes show up within about a minute without rebuilding the image.
+const REVALIDATE = Number(process.env.CRYSTALLIZE_REVALIDATE_SECONDS || 60);
 
 async function gql(query: string, path: string) {
-  const res = await fetch(`https://api.crystallize.com/${TENANT}/catalogue?build=${BUILD}`, {
+  const res = await fetch(`https://api.crystallize.com/${TENANT}/catalogue`, {
     method: "POST",
+    next: { revalidate: REVALIDATE },
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ query, variables: { path, language: LANGUAGE } }),
   });

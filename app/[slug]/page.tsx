@@ -4,14 +4,11 @@ import { notFound } from "next/navigation";
 import Contact from "@/components/Contact";
 import Img from "@/components/Img";
 import Nav from "@/components/Nav";
-import { getService, getServices } from "@/lib/crystallize";
+import { getService } from "@/lib/crystallize";
 import { Lines } from "@/lib/util";
 
-export const dynamicParams = false;
-
-export async function generateStaticParams() {
-  return (await getServices()).map((s) => ({ slug: s.slug }));
-}
+// Render per request so new/changed Crystallize products appear without a rebuild.
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const page = await getService((await params).slug);

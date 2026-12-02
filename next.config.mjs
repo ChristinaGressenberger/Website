@@ -1,11 +1,8 @@
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Static export: content is pulled from Crystallize at build time.
-  output: "export",
+  // Node server (standalone) - content is fetched from Crystallize at request time.
+  output: "standalone",
   trailingSlash: true,
-  basePath,
   images: { unoptimized: true },
 };
 

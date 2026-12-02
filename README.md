@@ -34,9 +34,11 @@ so the emphasised closing line on Basic Homestyling is an `<em>` styled via CSS.
 
 ## Deploy
 
-The GitHub Actions workflow `.github/workflows/docker.yml` builds the image and pushes it to
-`ghcr.io/christinagressenberger/gressenberger-web` on every push to `main`, on the Crystallize
-`crystallize-publish` webhook (repository_dispatch) and manually. Content is baked in at build time.
+The site is a Next.js standalone server. Crystallize content is fetched **at request time** and cached
+for 60s (`CRYSTALLIZE_REVALIDATE_SECONDS`), so content changes go live within about a minute — no rebuild.
+Remember to *publish* changes in Crystallize; only published content is read.
 
-Then roll out manually to the cluster: `./deploy/deploy.sh` (kubectl context `fanscouts-prod`,
-namespace `gressenberger`, manifest in `deploy/k8s.yaml`).
+`.github/workflows/docker.yml` builds the image and pushes it to
+`ghcr.io/christinagressenberger/gressenberger-web` on every push to `main` (or manually). Code changes then need
+a manual rollout: `./deploy/deploy.sh` (kubectl context `fanscouts-prod`, namespace `gressenberger`,
+manifest in `deploy/k8s.yaml`, tenant set via the Deployment env).

@@ -22,25 +22,28 @@ spec:
         - name: ghcr-secret
       securityContext:
         runAsNonRoot: true
-        runAsUser: 101
+        runAsUser: 1000
         seccompProfile:
           type: RuntimeDefault
       containers:
         - name: web
           image: ghcr.io/christinagressenberger/gressenberger-web:latest
           imagePullPolicy: Always
+          env:
+            - { name: CRYSTALLIZE_TENANT_IDENTIFIER, value: gressenberger }
+            - { name: CRYSTALLIZE_REVALIDATE_SECONDS, value: "60" }
           ports:
-            - containerPort: 8080
+            - containerPort: 3000
           readinessProbe:
-            httpGet: { path: /healthz, port: 8080 }
+            httpGet: { path: /api/health/, port: 3000 }
             periodSeconds: 10
           livenessProbe:
-            httpGet: { path: /healthz, port: 8080 }
-            initialDelaySeconds: 5
+            httpGet: { path: /api/health/, port: 3000 }
+            initialDelaySeconds: 10
             periodSeconds: 20
           resources:
-            requests: { cpu: 10m, memory: 32Mi }
-            limits: { memory: 128Mi }
+            requests: { cpu: 25m, memory: 96Mi }
+            limits: { memory: 384Mi }
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -48,8 +51,11 @@ spec:
             readOnlyRootFilesystem: true
           volumeMounts:
             - { name: tmp, mountPath: /tmp }
+            - { name: next-cache, mountPath: /app/.next/cache }
       volumes:
         - name: tmp
+          emptyDir: {}
+        - name: next-cache
           emptyDir: {}
 ---
 apiVersion: v1
@@ -62,7 +68,7 @@ spec:
     app: gressenberger-web
   ports:
     - port: 80
-      targetPort: 8080
+      targetPort: 3000
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress

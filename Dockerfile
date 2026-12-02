@@ -1,15 +1,18 @@
-# Build the static export (content is fetched from Crystallize at build time)
 FROM node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-ARG CRYSTALLIZE_TENANT_IDENTIFIER=gressenberger
-ENV CRYSTALLIZE_TENANT_IDENTIFIER=$CRYSTALLIZE_TENANT_IDENTIFIER
 RUN npm run build
 
-# Serve with unprivileged nginx (port 8080)
-FROM nginxinc/nginx-unprivileged:1.27-alpine
-COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /app/out /usr/share/nginx/html
-EXPOSE 8080
+# Runtime: Next.js standalone server. Content is fetched from Crystallize at request time
+# (CRYSTALLIZE_TENANT_IDENTIFIER is set via the Kubernetes Deployment).
+FROM node:22-alpine
+WORKDIR /app
+ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0 NEXT_TELEMETRY_DISABLED=1
+COPY --from=build /app/.next/standalone ./
+COPY --from=build /app/.next/static ./.next/static
+COPY --from=build /app/public ./public
+USER node
+EXPOSE 3000
+CMD ["node", "server.js"]

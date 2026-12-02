@@ -6,6 +6,9 @@ import { getHome, getHomePortfolio, getServices } from "@/lib/crystallize";
 import { asset, Lines } from "@/lib/util";
 import type { ServicePage } from "@/lib/types";
 
+// Render per request; Crystallize responses are cached for ~60s (see lib/crystallize.ts).
+export const dynamic = "force-dynamic";
+
 function PortfolioBlock({ page, right }: { page: ServicePage; right?: boolean }) {
   if (!page.card) return null;
   return (
