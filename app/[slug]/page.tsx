@@ -36,7 +36,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               </ul>
             )}
           </div>
-          <div className="split-media"><Img img={page.heroImage} /></div>
+          <div className="split-media"><Img img={page.heroImage} priority /></div>
         </section>
 
         {page.eyebrow && <p className="eyebrow">{page.eyebrow}</p>}
@@ -46,7 +46,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
         {page.projects && page.projects.length > 0 && <ProjectCarousel projects={page.projects} />}
 
-        {page.banner && <div className="gallery-banner"><Img img={page.banner} /></div>}
+        {page.banner && <div className="gallery-banner"><Img img={page.banner} sizes="(max-width: 940px) 100vw, 940px" /></div>}
         {(page.galleryLeft.length > 0 || page.galleryRight.length > 0) && (
           <div className="gallery-columns">
             <div className="gallery-col col-left">

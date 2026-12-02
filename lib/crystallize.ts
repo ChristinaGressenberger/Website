@@ -1,6 +1,6 @@
 import { seedHome, type HomeContent } from "@/content/home";
 import { seedServices } from "@/content/services";
-import type { Img, Project, ServicePage, Tag } from "./types";
+import type { Img, ImgVariant, Project, ServicePage, Tag } from "./types";
 
 /**
  * Crystallize Catalogue API client.
@@ -41,6 +41,14 @@ const LANGUAGE = process.env.CRYSTALLIZE_LANGUAGE || "de";
 /** Shown on the home page when the home document has no linked portfolio items. */
 const DEFAULT_HOME_PORTFOLIO = ["interior-design", "fine-art-painting", "marketing"];
 
+type CrystallizeImage = {
+  url: string;
+  altText?: string | null;
+  width?: number | null;
+  height?: number | null;
+  variants?: { url: string; width: number }[] | null;
+};
+
 type CrystallizeComponent = {
   id: string;
   content?: {
@@ -48,11 +56,11 @@ type CrystallizeComponent = {
     items?: { path: string }[];
     html?: string[] | string;
     plainText?: string[] | string;
-    images?: { url: string; altText?: string | null }[];
+    images?: CrystallizeImage[];
     paragraphs?: {
       title?: { text?: string } | null;
       body?: { html?: string[] | string } | null;
-      images?: { url: string; altText?: string | null }[] | null;
+      images?: CrystallizeImage[] | null;
     }[];
   } | null;
 };
@@ -70,6 +78,10 @@ const CHILDREN_QUERY = /* GraphQL */ `
   }
 `;
 
+const IMAGE_FRAGMENT = /* GraphQL */ `
+  fragment Image on Image { url altText width height variants { url width } }
+`;
+
 const QUERY = /* GraphQL */ `
   query Page($path: String!, $language: String!) {
     catalogue(path: $path, language: $language) {
@@ -79,15 +91,16 @@ const QUERY = /* GraphQL */ `
         content {
           ... on SingleLineContent { text }
           ... on RichTextContent { html plainText }
-          ... on ImageContent { images { url altText } }
+          ... on ImageContent { images { ...Image } }
           ... on ItemRelationsContent { items { path } }
           ... on ParagraphCollectionContent {
-            paragraphs { title { text } body { html } images { url altText } }
+            paragraphs { title { text } body { html } images { ...Image } }
           }
         }
       }
     }
   }
+  ${IMAGE_FRAGMENT}
 `;
 
 // Content is fetched at request time; Next's data cache keeps each response for REVALIDATE seconds,
@@ -130,6 +143,18 @@ async function fetchSlugs(kind: ServicePage["kind"]): Promise<string[]> {
   }
 }
 
+/** Map a Crystallize image incl. its CDN renditions (webp/jpeg; the original can be many MB). */
+function toImg(i: CrystallizeImage): Img {
+  const variants: ImgVariant[] = (i.variants ?? []).map((v) => ({ src: v.url, width: v.width }));
+  return {
+    src: i.url,
+    alt: i.altText || "",
+    width: i.width ?? undefined,
+    height: i.height ?? undefined,
+    variants: variants.length ? variants : undefined,
+  };
+}
+
 const join = (v?: string[] | string) => (Array.isArray(v) ? v.join("\n") : v ?? "");
 
 function mapDocument(seed: ServicePage, components: CrystallizeComponent[]): ServicePage {
@@ -137,8 +162,7 @@ function mapDocument(seed: ServicePage, components: CrystallizeComponent[]): Ser
   const text = (id: string) => byId.get(id)?.text?.trim() || undefined;
   const html = (id: string) => join(byId.get(id)?.html).trim() || undefined;
   const plain = (id: string) => join(byId.get(id)?.plainText).trim() || undefined;
-  const images = (id: string): Img[] =>
-    (byId.get(id)?.images ?? []).map((i) => ({ src: i.url, alt: i.altText || "" }));
+  const images = (id: string): Img[] => (byId.get(id)?.images ?? []).map(toImg);
   const lines = (v?: string) => (v ? v.split("|").map((s) => s.trim()) : undefined);
 
   const tags: Tag[] | undefined = plain("tags")
@@ -194,7 +218,6 @@ async function fetchProject(path: string): Promise<Project | null> {
     if (!cat) return null;
     const comps: CrystallizeComponent[] = cat.components ?? [];
     const byId = new Map(comps.map((c) => [c.id, c.content ?? {}]));
-    const toImg = (i: { url: string; altText?: string | null }): Img => ({ src: i.url, alt: i.altText || "" });
     const paragraphs = (byId.get("body")?.paragraphs ?? [])
       .map((p) => ({ title: p.title?.text?.trim() || undefined, html: join(p.body?.html).trim() || undefined }))
       .filter((p) => p.title || p.html);

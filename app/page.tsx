@@ -80,7 +80,7 @@ export default async function Home() {
               <h2 className="display-h">Get<br />Creative.</h2>
             </div>
             <div className="split-media">
-              <img src={asset("/assets/workshops-creative.jpg")} alt="Get Creative" />
+              <img src={asset("/assets/workshops-creative.jpg")} alt="Get Creative" loading="lazy" />
             </div>
           </div>
 
@@ -108,7 +108,7 @@ export default async function Home() {
               <h2 className="display-h">About Me.</h2>
             </div>
             <div className="split-media">
-              <img src={asset("/assets/about-me.jpg")} alt="Christina Gressenberger" />
+              <img src={asset("/assets/about-me.jpg")} alt="Christina Gressenberger" loading="lazy" />
             </div>
           </div>
 

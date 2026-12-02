@@ -1,4 +1,12 @@
-export type Img = { src: string; alt: string };
+/** Pre-sized renditions served by the Crystallize media CDN (same image, different widths/formats). */
+export type ImgVariant = { src: string; width: number };
+export type Img = {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  variants?: ImgVariant[];
+};
 export type Tag = { label: string; href?: string };
 
 export type ServicePage = {

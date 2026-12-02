@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import Img from "@/components/Img";
 import type { Project } from "@/lib/types";
-import { asset } from "@/lib/util";
 
 /** Horizontal slider of projects; each slide shows the project's first image. */
 export default function ProjectCarousel({ projects }: { projects: Project[] }) {
@@ -51,8 +51,7 @@ export default function ProjectCarousel({ projects }: { projects: Project[] }) {
             <Link key={p.slug} className="carousel-slide" href={`/projekte/${p.slug}/`}>
               <div className="carousel-media">
                 {p.images[0] && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={asset(p.images[0].src)} alt={p.images[0].alt || p.title} />
+                  <Img img={{ ...p.images[0], alt: p.images[0].alt || p.title }} sizes="(max-width: 720px) 78vw, 300px" />
                 )}
               </div>
               <span className="carousel-title">{p.title}</span>
