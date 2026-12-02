@@ -1,6 +1,6 @@
 import { seedHome, type HomeContent } from "@/content/home";
 import { seedServices } from "@/content/services";
-import type { Img, ServicePage, Tag } from "./types";
+import type { Img, Project, ServicePage, Tag } from "./types";
 
 /**
  * Crystallize Catalogue API client.
@@ -49,6 +49,11 @@ type CrystallizeComponent = {
     html?: string[] | string;
     plainText?: string[] | string;
     images?: { url: string; altText?: string | null }[];
+    paragraphs?: {
+      title?: { text?: string } | null;
+      body?: { html?: string[] | string } | null;
+      images?: { url: string; altText?: string | null }[] | null;
+    }[];
   } | null;
 };
 
@@ -76,6 +81,9 @@ const QUERY = /* GraphQL */ `
           ... on RichTextContent { html plainText }
           ... on ImageContent { images { url altText } }
           ... on ItemRelationsContent { items { path } }
+          ... on ParagraphCollectionContent {
+            paragraphs { title { text } body { html } images { url altText } }
+          }
         }
       }
     }
@@ -172,6 +180,44 @@ function mapDocument(seed: ServicePage, components: CrystallizeComponent[]): Ser
   };
 }
 
+/**
+ * Projects (shape "projekt", e.g. /projekte/<slug>):
+ *   uberschrift  singleLine            title
+ *   body         paragraphCollection   paragraphs (optional title, text, images)
+ *   bilder       images                shown alternating left/right on the project page
+ * They are linked from portfolio items via the "projekte" itemRelations component.
+ */
+async function fetchProject(path: string): Promise<Project | null> {
+  if (!TENANT) return null;
+  try {
+    const cat = await gql(QUERY, path);
+    if (!cat) return null;
+    const comps: CrystallizeComponent[] = cat.components ?? [];
+    const byId = new Map(comps.map((c) => [c.id, c.content ?? {}]));
+    const toImg = (i: { url: string; altText?: string | null }): Img => ({ src: i.url, alt: i.altText || "" });
+    const paragraphs = (byId.get("body")?.paragraphs ?? [])
+      .map((p) => ({ title: p.title?.text?.trim() || undefined, html: join(p.body?.html).trim() || undefined }))
+      .filter((p) => p.title || p.html);
+    const images = [
+      ...(byId.get("bilder")?.images ?? []).map(toImg),
+      ...(byId.get("body")?.paragraphs ?? []).flatMap((p) => (p.images ?? []).map(toImg)),
+    ];
+    return {
+      slug: path.split("/").pop()!,
+      title: byId.get("uberschrift")?.text?.trim() || cat.name || path.split("/").pop()!,
+      paragraphs,
+      images,
+    };
+  } catch (err) {
+    console.warn(`[crystallize] could not load project ${path}:`, err);
+    return null;
+  }
+}
+
+export async function getProject(slug: string): Promise<Project | undefined> {
+  return (await fetchProject(`/projekte/${slug}`)) ?? undefined;
+}
+
 /** Fallback for products that exist in Crystallize but not in the seed. */
 const blank = (kind: ServicePage["kind"], slug: string): ServicePage => ({
   slug,
@@ -196,7 +242,14 @@ export async function getServices(): Promise<ServicePage[]> {
   return Promise.all(
     [...entries.values()].map(async ({ kind, seed }) => {
       const components = await fetchProduct(kind, seed.slug);
-      return components?.length ? mapDocument(seed, components) : seed;
+      if (!components?.length) return seed;
+      const page = mapDocument(seed, components);
+      const linked = components.find((c) => c.id === "projekte")?.content?.items ?? [];
+      if (linked.length) {
+        const projects = await Promise.all(linked.map((i) => fetchProject(i.path)));
+        page.projects = projects.filter((p): p is Project => !!p);
+      }
+      return page;
     }),
   );
 }

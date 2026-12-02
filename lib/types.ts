@@ -23,4 +23,15 @@ export type ServicePage = {
   card?: { title: string[]; image: Img };
   /** Workshop card on the home page */
   workshop?: { title: string; sub: string[]; info: string[]; cta: string };
+  /** Linked "projekte" (portfolio pages): shown as a carousel. */
+  projects?: Project[];
+};
+
+/** Crystallize shape "projekt": title (uberschrift), paragraph collection (body), images (bilder). */
+export type Project = {
+  slug: string;
+  title: string;
+  paragraphs: { title?: string; html?: string }[];
+  /** "bilder" first, then images attached to paragraphs. */
+  images: Img[];
 };

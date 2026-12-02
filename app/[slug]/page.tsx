@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Contact from "@/components/Contact";
 import Img from "@/components/Img";
+import ProjectCarousel from "@/components/ProjectCarousel";
 import Nav from "@/components/Nav";
 import { getService } from "@/lib/crystallize";
 import { Lines } from "@/lib/util";
@@ -42,6 +43,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <p className="lead-quote"><Lines lines={page.lead.split("|")} /></p>
 
         <section className={`service-copy${page.slug === "basic-homestyling" ? " home-styling" : ""}`} dangerouslySetInnerHTML={{ __html: page.body }} />
+
+        {page.projects && page.projects.length > 0 && <ProjectCarousel projects={page.projects} />}
 
         {page.banner && <div className="gallery-banner"><Img img={page.banner} /></div>}
         {(page.galleryLeft.length > 0 || page.galleryRight.length > 0) && (
