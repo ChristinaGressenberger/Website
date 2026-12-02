@@ -39,7 +39,7 @@ u{
   line-height: 1.1;
   /* inline-block so the vertical margin takes effect (inline elements ignore margin-top) */
   display: inline-block;
-  margin-top: .5em;
+  margin-top: 2.75em;
 }
 
 img{ display:block; max-width:100%; height:auto; }
