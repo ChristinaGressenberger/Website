@@ -1,0 +1,88 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: gressenberger
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gressenberger-web
+  namespace: gressenberger
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gressenberger-web
+  template:
+    metadata:
+      labels:
+        app: gressenberger-web
+    spec:
+      imagePullSecrets:
+        - name: ghcr-secret
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: web
+          image: ghcr.io/christinagressenberger/gressenberger-web:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet: { path: /healthz, port: 8080 }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /healthz, port: 8080 }
+            initialDelaySeconds: 5
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 10m, memory: 32Mi }
+            limits: { memory: 128Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gressenberger-web
+  namespace: gressenberger
+spec:
+  selector:
+    app: gressenberger-web
+  ports:
+    - port: 80
+      targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: gressenberger-web
+  namespace: gressenberger
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: [gressenberger.art, www.gressenberger.art]
+      secretName: gressenberger-web-tls
+  rules:
+    - host: gressenberger.art
+      http:
+        paths:
+          - { path: /, pathType: Prefix, backend: { service: { name: gressenberger-web, port: { number: 80 } } } }
+    - host: www.gressenberger.art
+      http:
+        paths:
+          - { path: /, pathType: Prefix, backend: { service: { name: gressenberger-web, port: { number: 80 } } } }

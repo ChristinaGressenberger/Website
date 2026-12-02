@@ -34,5 +34,9 @@ so the emphasised closing line on Basic Homestyling is an `<em>` styled via CSS.
 
 ## Deploy
 
-GitHub Pages workflow builds `out/`. Set the repo variable `CRYSTALLIZE_TENANT_IDENTIFIER`
-and trigger a rebuild from a Crystallize webhook (or manually) when content changes.
+The GitHub Actions workflow `.github/workflows/docker.yml` builds the image and pushes it to
+`ghcr.io/christinagressenberger/gressenberger-web` on every push to `main`, on the Crystallize
+`crystallize-publish` webhook (repository_dispatch) and manually. Content is baked in at build time.
+
+Then roll out manually to the cluster: `./deploy/deploy.sh` (kubectl context `fanscouts-prod`,
+namespace `gressenberger`, manifest in `deploy/k8s.yaml`).
