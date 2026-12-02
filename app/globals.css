@@ -96,13 +96,13 @@ nav.site-nav a:hover{ color: var(--coral); }
 
 .tag-list{
   list-style:none;
-  color: var(--ink);
+  color: var(--coral);
   font-size: 1.125rem;
   line-height: 1.3;
   margin-top: 1.3rem;
 }
 .align-right .tag-list{ text-align:right; }
-.tag-list a:hover{ color: var(--coral); }
+.tag-list a:hover{ color: var(--ink); }
 
 /* HERO */
 .hero .split-text h1{
@@ -120,7 +120,10 @@ nav.site-nav a:hover{ color: var(--coral); }
   font-size: 1.5rem;
   line-height: 1.3;
   font-weight: 400;
+  text-transform: uppercase;
 }
+.hero-tags a{ transition: color .2s ease; }
+.hero-tags a:hover{ color: var(--ink); }
 
 /* SIGNATURE — full-width squiggle overlaid on the lower third of the photo above it.
    Positioned with top:0 + a width-relative margin-top (percentages on margin always
@@ -199,9 +202,10 @@ blockquote .attribution{
 
 .portfolio-block.align-right{ text-align:right; }
 
+.portfolio-block{ scroll-margin-top: 5rem; }
 .portfolio-block h3{
   /* font-size: clamp(1.8rem, 4.2vw, 3.75rem); */
-  font-size: 70px;
+  font-size: 76px;
   margin-bottom: 0;
 }
 

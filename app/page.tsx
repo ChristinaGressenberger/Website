@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 function PortfolioBlock({ page, right }: { page: ServicePage; right?: boolean }) {
   if (!page.card) return null;
   return (
-    <Link className={`portfolio-block${right ? " align-right" : ""}`} href={`/${page.slug}/`}>
+    <Link id={`portfolio-${page.slug}`} className={`portfolio-block${right ? " align-right" : ""}`} href={`/${page.slug}/`}>
       <h3 className="display-h"><Lines lines={page.card.title} /></h3>
       <ul className="tag-list">
         {page.tags.map((t) => <li key={t.label}>{t.label}</li>)}
@@ -35,9 +35,9 @@ export default async function Home() {
           <div className="split-text">
             <h1 className="display-h">Room<br />Art.</h1>
             <ul className="hero-tags">
-              <li>INTERIOR DESIGN</li>
-              <li>FINE ART PAINTING</li>
-              <li>MARKETING</li>
+              {portfolio.map((p) => (
+                <li key={p.slug}><a href={`#portfolio-${p.slug}`}>{p.title.join(" ")}</a></li>
+              ))}
             </ul>
           </div>
           <div className="split-media">
