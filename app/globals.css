@@ -239,6 +239,9 @@ a.portfolio-block:hover h3{ color: var(--ink); }
   font-size: 70px;
   padding: 2rem 0;
 }
+@media (min-width: 761px){
+  .workshops-hero .split-text h2{ font-size: 85px; }
+}
 .workshops-hero .split-media img{
   float: right;
   width: 70%;
@@ -307,6 +310,9 @@ a.workshop-card:hover{ border-color: var(--coral); }
 .about .split-text h2{
   /* font-size: clamp(2rem, 6vw, 3.75rem); */
   font-size: 70px;
+}
+@media (min-width: 761px){
+  .about .split-text h2{ font-size: 85px; }
 }
 .about .split-media{ flex-basis: 58%; margin-top: 5.5rem; }
 .about-copy{
