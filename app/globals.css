@@ -416,7 +416,6 @@ a.workshop-card:hover{ border-color: var(--coral); }
   color: var(--coral);
   font-size: 5rem; line-height: 1;
   cursor: pointer;
-  text-shadow: 0 0 8px rgba(255,255,255,.9), 0 0 2px rgba(255,255,255,.9);
 }
 .carousel-btn.prev{ left: .4rem; }
 .carousel-btn.next{ right: .4rem; }
