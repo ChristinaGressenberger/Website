@@ -1,0 +1,260 @@
+import { seedHome, type HomeContent } from "@/content/home";
+import { seedServices } from "@/content/services";
+import type { Img, ServicePage, Tag } from "./types";
+
+/**
+ * Crystallize Catalogue API client.
+ *
+ * Portfolio items and workshops are Crystallize PRODUCTS (two product shapes):
+ *   /portfolio/<slug>   shape "portfolio-item" -> Interior Design, Marketing, Fine Art Painting
+ *   /workshops/<slug>   shape "workshop"       -> Basic Homestyling, Your Art, Business Art
+ * Shape definitions: crystallize/shapes.json
+ * Each product has one default variant (SKU = slug; price may be set for
+ * workshops but is not displayed). Page content lives in product components:
+ *
+ *  id              type         notes
+ *  --------------- ------------ ------------------------------------------
+ *  title           singleLine   lines separated by "|"  e.g. "Fine Art|Painting"
+ *  tags            richText     one tag per line; "Label => /path/" adds a link
+ *  hero-image      images       first image used
+ *  eyebrow         singleLine   optional
+ *  lead            singleLine   "|" = line break
+ *  body            richText     headings, paragraphs, lists, quotes
+ *  banner          images       optional
+ *  gallery-left    images       optional
+ *  gallery-right   images       optional
+ *  dates           richText     optional (workshops)
+ *  card-title      singleLine   optional, portfolio card ("Marke-|ting.")
+ *  card-image      images       optional, portfolio card
+ *  workshop-title  singleLine   optional, workshop card
+ *  workshop-sub    singleLine   "|" = line break
+ *  workshop-info   singleLine   "|" = line break
+ *  workshop-cta    singleLine
+ *
+ * If CRYSTALLIZE_TENANT_IDENTIFIER is unset or a document is missing/empty,
+ * the matching seed entry in content/services.ts is used instead.
+ */
+
+const TENANT = process.env.CRYSTALLIZE_TENANT_IDENTIFIER;
+const LANGUAGE = process.env.CRYSTALLIZE_LANGUAGE || "de";
+
+/** Shown on the home page when the home document has no linked portfolio items. */
+const DEFAULT_HOME_PORTFOLIO = ["interior-design", "fine-art-painting", "marketing"];
+
+type CrystallizeComponent = {
+  id: string;
+  content?: {
+    text?: string;
+    items?: { path: string }[];
+    html?: string[] | string;
+    plainText?: string[] | string;
+    images?: { url: string; altText?: string | null }[];
+  } | null;
+};
+
+const FOLDER: Record<ServicePage["kind"], string> = {
+  portfolio: "/portfolio",
+  workshop: "/workshops",
+};
+
+const CHILDREN_QUERY = /* GraphQL */ `
+  query Children($path: String!, $language: String!) {
+    catalogue(path: $path, language: $language) {
+      children { path ... on Product { name } }
+    }
+  }
+`;
+
+const QUERY = /* GraphQL */ `
+  query Page($path: String!, $language: String!) {
+    catalogue(path: $path, language: $language) {
+      name
+      components {
+        id
+        content {
+          ... on SingleLineContent { text }
+          ... on RichTextContent { html plainText }
+          ... on ImageContent { images { url altText } }
+          ... on ItemRelationsContent { items { path } }
+        }
+      }
+    }
+  }
+`;
+
+// Next caches fetches between builds; a per-build query param guarantees fresh content.
+const BUILD = Date.now();
+
+async function gql(query: string, path: string) {
+  const res = await fetch(`https://api.crystallize.com/${TENANT}/catalogue?build=${BUILD}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query, variables: { path, language: LANGUAGE } }),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const json = await res.json();
+  if (json.errors) throw new Error(JSON.stringify(json.errors));
+  return json.data?.catalogue;
+}
+
+async function fetchProduct(kind: ServicePage["kind"], slug: string): Promise<CrystallizeComponent[] | null> {
+  if (!TENANT) return null;
+  const path = `${FOLDER[kind]}/${slug}`;
+  try {
+    return (await gql(QUERY, path))?.components ?? null;
+  } catch (err) {
+    console.warn(`[crystallize] could not load ${path}, using seed content:`, err);
+    return null;
+  }
+}
+
+/** Slugs of all products in a folder, so new products appear without code changes. */
+async function fetchSlugs(kind: ServicePage["kind"]): Promise<string[]> {
+  if (!TENANT) return [];
+  try {
+    const cat = await gql(CHILDREN_QUERY, FOLDER[kind]);
+    return (cat?.children ?? []).map((c: { path: string }) => c.path.split("/").pop()!);
+  } catch (err) {
+    console.warn(`[crystallize] could not list ${FOLDER[kind]}:`, err);
+    return [];
+  }
+}
+
+const join = (v?: string[] | string) => (Array.isArray(v) ? v.join("\n") : v ?? "");
+
+function mapDocument(seed: ServicePage, components: CrystallizeComponent[]): ServicePage {
+  const byId = new Map(components.map((c) => [c.id, c.content ?? {}]));
+  const text = (id: string) => byId.get(id)?.text?.trim() || undefined;
+  const html = (id: string) => join(byId.get(id)?.html).trim() || undefined;
+  const plain = (id: string) => join(byId.get(id)?.plainText).trim() || undefined;
+  const images = (id: string): Img[] =>
+    (byId.get(id)?.images ?? []).map((i) => ({ src: i.url, alt: i.altText || "" }));
+  const lines = (v?: string) => (v ? v.split("|").map((s) => s.trim()) : undefined);
+
+  const tags: Tag[] | undefined = plain("tags")
+    ?.split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .map((l) => {
+      const [label, href] = l.split("=>").map((s) => s.trim());
+      return href ? { label, href } : { label };
+    });
+
+  const heroImage = images("hero-image")[0];
+  const cardImage = images("card-image")[0];
+  const cardTitle = lines(text("card-title"));
+  const workshopTitle = text("workshop-title");
+
+  return {
+    ...seed,
+    title: lines(text("title")) ?? seed.title,
+    tags: tags ?? seed.tags,
+    heroImage: heroImage ?? seed.heroImage,
+    eyebrow: text("eyebrow") ?? seed.eyebrow,
+    lead: text("lead") ?? seed.lead,
+    body: html("body") ?? seed.body,
+    banner: images("banner")[0] ?? seed.banner,
+    galleryLeft: images("gallery-left").length ? images("gallery-left") : seed.galleryLeft,
+    galleryRight: images("gallery-right").length ? images("gallery-right") : seed.galleryRight,
+    dates: html("dates") ?? seed.dates,
+    card:
+      cardTitle && cardImage ? { title: cardTitle, image: cardImage } : seed.card,
+    workshop: workshopTitle
+      ? {
+          title: workshopTitle,
+          sub: lines(text("workshop-sub")) ?? seed.workshop?.sub ?? [],
+          info: lines(text("workshop-info")) ?? seed.workshop?.info ?? [],
+          cta: text("workshop-cta") ?? seed.workshop?.cta ?? "hier Anfragen",
+        }
+      : seed.workshop,
+  };
+}
+
+/** Fallback for products that exist in Crystallize but not in the seed. */
+const blank = (kind: ServicePage["kind"], slug: string): ServicePage => ({
+  slug,
+  kind,
+  title: [slug],
+  tags: [],
+  heroImage: { src: "", alt: "" },
+  lead: "",
+  body: "",
+  galleryLeft: [],
+  galleryRight: [],
+});
+
+export async function getServices(): Promise<ServicePage[]> {
+  const kinds: ServicePage["kind"][] = ["portfolio", "workshop"];
+  const remote = await Promise.all(kinds.map(async (k) => [k, await fetchSlugs(k)] as const));
+  const entries = new Map<string, { kind: ServicePage["kind"]; seed: ServicePage }>();
+  for (const s of seedServices) entries.set(s.slug, { kind: s.kind, seed: s });
+  for (const [kind, slugs] of remote)
+    for (const slug of slugs) if (!entries.has(slug)) entries.set(slug, { kind, seed: blank(kind, slug) });
+
+  return Promise.all(
+    [...entries.values()].map(async ({ kind, seed }) => {
+      const components = await fetchProduct(kind, seed.slug);
+      return components?.length ? mapDocument(seed, components) : seed;
+    }),
+  );
+}
+
+export async function getService(slug: string): Promise<ServicePage | undefined> {
+  return (await getServices()).find((s) => s.slug === slug);
+}
+
+/**
+ * Portfolio items for the home page, in display order. Editors choose them by
+ * linking products in the "portfolio-items" component of the document at /home.
+ * Without a link list the three default items are shown.
+ */
+export async function getHomePortfolio(): Promise<ServicePage[]> {
+  const all = await getServices();
+  let slugs = DEFAULT_HOME_PORTFOLIO;
+  if (TENANT) {
+    try {
+      const comps: CrystallizeComponent[] = (await gql(QUERY, "/home"))?.components ?? [];
+      const linked = comps.find((c) => c.id === "portfolio-items")?.content?.items;
+      if (linked?.length) slugs = linked.map((i) => i.path.split("/").pop()!);
+    } catch (err) {
+      console.warn("[crystallize] could not load /home links, using defaults:", err);
+    }
+  }
+  return slugs
+    .map((slug) => all.find((s) => s.slug === slug && s.kind === "portfolio"))
+    .filter((s): s is ServicePage => !!s?.card);
+}
+
+const HOME_FIELDS: Record<keyof HomeContent, { id: string; rich?: boolean }> = {
+  introTitle: { id: "intro-title" },
+  introTitles: { id: "intro-titles" },
+  introText: { id: "intro-text", rich: true },
+  introQuote: { id: "intro-quote" },
+  portfolioQuote: { id: "portfolio-quote" },
+  workshopsQuote: { id: "workshops-quote" },
+  aboutText: { id: "about-text", rich: true },
+  aboutQuote: { id: "about-quote" },
+  aboutQuoteAuthor: { id: "about-quote-author" },
+  contactName: { id: "contact-name" },
+  contactPhone: { id: "contact-phone" },
+  contactEmail: { id: "contact-email" },
+};
+
+/** Texts of the home page / footer from the document at /home (field by field fallback to seed). */
+export async function getHome(): Promise<HomeContent> {
+  if (!TENANT) return seedHome;
+  try {
+    const comps: CrystallizeComponent[] = (await gql(QUERY, "/home"))?.components ?? [];
+    const byId = new Map(comps.map((c) => [c.id, c.content ?? {}]));
+    const out = { ...seedHome };
+    for (const [key, { id, rich }] of Object.entries(HOME_FIELDS) as [keyof HomeContent, { id: string; rich?: boolean }][]) {
+      const c = byId.get(id);
+      const v = rich ? join(c?.html).trim() : c?.text?.trim();
+      if (v) out[key] = v;
+    }
+    return out;
+  } catch (err) {
+    console.warn("[crystallize] could not load /home texts, using seed:", err);
+    return seedHome;
+  }
+}

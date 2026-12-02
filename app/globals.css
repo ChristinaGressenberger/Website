@@ -389,7 +389,9 @@ a.workshop-card:hover{ border-color: var(--coral); }
   padding-left: 1.2em;
   position: relative;
 }
-.service-copy .text-emphasis{
+.service-copy p > em:only-child{
+  display:block;
+  font-style: normal;
   text-align:center;
   font-size: 1.1875rem;
   line-height: 1.5;
@@ -412,7 +414,7 @@ a.workshop-card:hover{ border-color: var(--coral); }
   font-size: 1.1rem;
   margin-bottom: 1.5rem;
 }
-.dates p{
+.dates p, .dates div{
   font-family: var(--font-display);
   color: var(--coral);
   font-size: 1.75rem;
@@ -471,7 +473,9 @@ footer.kontakt p{ font-size: 1.125rem; margin-bottom: .3rem; }
   .gallery-col{ gap: 1.5rem; }
   .gallery-col.col-right{ margin-top:0; }
 
-  .service-copy .text-emphasis{ margin: 1.8rem 0; }
+  .service-copy p > em:only-child{
+  display:block;
+  font-style: normal; margin: 1.8rem 0; }
   .dates{ padding-top: .5rem; }
 
   footer.kontakt{ padding: 0 6% 2.5rem; }
