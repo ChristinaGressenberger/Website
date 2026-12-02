@@ -102,7 +102,6 @@ export const seedServices: ServicePage[] = [
     title: ["Basic", "Home", "Styling"],
     tags: [],
     heroImage: { src: "/assets/interior-design-gallery-1.jpg", alt: "Basic Homestyling Workshop" },
-    eyebrow: "Dein Zuhause. Dein Stil. Dein Gefühl",
     lead: "Nimm dir Zeit für dein Zuhause – und für dich.",
     body: `<p>Ein kurzer und knackiger Homestyling-Workshop für alle, die ihr Zuhause oder Teile davon verändern und persönlicher sowie stimmiger gestalten möchten.</p>
 <p>Dein Zuhause soll ein Ort sein, an dem du dich rundum wirklich wohlfühlst, dich erholen und entfalten kannst.</p>
