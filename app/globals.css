@@ -82,7 +82,7 @@ nav.site-nav a:hover{ color: var(--coral); }
   align-items:flex-start;
   padding: 3.5rem 0 4rem;
 }
-.split-hero .split-text{ flex: 1 1 260px; min-width: 0; padding-left: 1rem; }
+.split-hero .split-text{ flex: 1 1 260px; min-width: 0; padding-left: 1rem; position: relative; z-index: 3; }
 .split-hero .split-media{ flex: 0 1 47%; }
 .split-hero .split-media img{ border-radius: 1px; }
 
@@ -328,6 +328,9 @@ a.workshop-card:hover{ border-color: var(--coral); }
   /* font-size: clamp(2.6rem, 8vw, 4.5rem); */
   font-size: 70px;
 }
+@media (min-width: 761px){
+  .service .split-text h1{ font-size: 85px; }
+}
 
 .lead-quote{
   text-align:center;
@@ -370,9 +373,12 @@ a.workshop-card:hover{ border-color: var(--coral); }
 
 /* PROJECT DETAIL PAGE */
 .project-title{
-  font-size: clamp(2.6rem, 8vw, 4.5rem);
+  font-size: 70px;
   padding: 3.5rem 1rem 2.5rem;
   line-height: .95;
+}
+@media (min-width: 761px){
+  .project-title{ font-size: 85px; }
 }
 
 /* PROJECT CAROUSEL (portfolio pages) */
