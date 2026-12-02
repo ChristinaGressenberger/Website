@@ -109,6 +109,9 @@ nav.site-nav a:hover{ color: var(--coral); }
   /* font-size: clamp(2.8rem, 9vw, 5rem); */
   font-size: 100px;
 }
+@media (min-width: 761px){
+  .hero .split-text h1{ font-size: 120px; }
+}
 .hero .split-media{
   flex-basis: 58%;
   margin-top: 7.5rem;
