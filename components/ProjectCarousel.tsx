@@ -13,12 +13,16 @@ export default function ProjectCarousel({ projects }: { projects: Project[] }) {
     if (el) el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
   };
 
+  const single = projects.length === 1;
+
   return (
     <section className="project-carousel" aria-label="Projekte">
       <p className="section-label">Projekte</p>
       <div className="carousel-wrap">
-        <button type="button" className="carousel-btn prev" aria-label="Zurück" onClick={() => scroll(-1)}>‹</button>
-        <div className="carousel-track" ref={track}>
+        {!single && (
+          <button type="button" className="carousel-btn prev" aria-label="Zurück" onClick={() => scroll(-1)}>‹</button>
+        )}
+        <div className={`carousel-track${single ? " single" : ""}`} ref={track}>
           {projects.map((p) => (
             <Link key={p.slug} className="carousel-slide" href={`/projekte/${p.slug}/`}>
               <div className="carousel-media">
@@ -31,7 +35,9 @@ export default function ProjectCarousel({ projects }: { projects: Project[] }) {
             </Link>
           ))}
         </div>
-        <button type="button" className="carousel-btn next" aria-label="Weiter" onClick={() => scroll(1)}>›</button>
+        {!single && (
+          <button type="button" className="carousel-btn next" aria-label="Weiter" onClick={() => scroll(1)}>›</button>
+        )}
       </div>
     </section>
   );

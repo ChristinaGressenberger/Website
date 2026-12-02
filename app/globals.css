@@ -382,6 +382,7 @@ a.workshop-card:hover{ border-color: var(--coral); }
   padding: 0 .2rem 1rem;
 }
 .carousel-track::-webkit-scrollbar{ display:none; }
+.carousel-track.single{ justify-content:center; overflow-x: visible; }
 .carousel-slide{
   flex: 0 0 calc((100% - 3.2rem) / 3);
   scroll-snap-align: start;
