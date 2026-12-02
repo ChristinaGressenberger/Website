@@ -374,6 +374,8 @@ a.workshop-card:hover{ border-color: var(--coral); }
   margin-bottom: 1.4rem;
 }
 .service-copy blockquote{ text-align:center; }
+/* paragraphs starting with a typed bullet ("• ...") are left-aligned */
+.service-copy p.bullet-line{ text-align: left; }
 /* paragraph-collection entries (portfolio items, projects): generous space between paragraphs */
 .service-copy .copy-paragraph{ margin-bottom: 2.6rem; }
 .service-copy .copy-paragraph:last-child{ margin-bottom: 0; }

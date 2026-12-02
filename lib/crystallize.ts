@@ -166,22 +166,30 @@ function bodyHtml(c?: CrystallizeComponent["content"]): string | undefined {
     const out = c.paragraphs
       .map((p) => {
         const title = p.title?.text?.trim();
-        const text = join(p.body?.html).trim();
+        const text = richHtml(p.body?.html);
         if (!title && !text) return "";
         return `<div class="copy-paragraph">${title ? `<h2>${escapeHtml(title)}</h2>` : ""}${text}</div>`;
       })
       .join("");
     return out || undefined;
   }
-  return join(c?.html).trim() || undefined;
+  return richHtml(c?.html) || undefined;
 }
 
 const join = (v?: string[] | string) => (Array.isArray(v) ? v.join("\n") : v ?? "");
 
+/**
+ * Rich text HTML from Crystallize. Paragraphs that start with a typed bullet ("• ...") get the class
+ * "bullet-line" (the site centers body text, bullet lines are left-aligned). Crystallize strips classes,
+ * so this is added here.
+ */
+const richHtml = (v?: string[] | string) =>
+  join(v).replace(/<p>(\s*(?:<[^>]+>\s*)*)(?=[•·▪‣-]\s)/g, '<p class="bullet-line">$1').trim();
+
 function mapDocument(seed: ServicePage, components: CrystallizeComponent[]): ServicePage {
   const byId = new Map(components.map((c) => [c.id, c.content ?? {}]));
   const text = (id: string) => byId.get(id)?.text?.trim() || undefined;
-  const html = (id: string) => join(byId.get(id)?.html).trim() || undefined;
+  const html = (id: string) => richHtml(byId.get(id)?.html) || undefined;
   const plain = (id: string) => join(byId.get(id)?.plainText).trim() || undefined;
   const images = (id: string): Img[] => (byId.get(id)?.images ?? []).map(toImg);
   const lines = (v?: string) => (v ? v.split("|").map((s) => s.trim()) : undefined);
@@ -240,7 +248,7 @@ async function fetchProject(path: string): Promise<Project | null> {
     const comps: CrystallizeComponent[] = cat.components ?? [];
     const byId = new Map(comps.map((c) => [c.id, c.content ?? {}]));
     const paragraphs = (byId.get("body")?.paragraphs ?? [])
-      .map((p) => ({ title: p.title?.text?.trim() || undefined, html: join(p.body?.html).trim() || undefined }))
+      .map((p) => ({ title: p.title?.text?.trim() || undefined, html: richHtml(p.body?.html) || undefined }))
       .filter((p) => p.title || p.html);
     const images = [
       ...(byId.get("bilder")?.images ?? []).map(toImg),
@@ -348,7 +356,7 @@ export async function getHome(): Promise<HomeContent> {
     const out = { ...seedHome };
     for (const [key, { id, rich }] of Object.entries(HOME_FIELDS) as [keyof HomeContent, { id: string; rich?: boolean }][]) {
       const c = byId.get(id);
-      const v = rich ? join(c?.html).trim() : c?.text?.trim();
+      const v = rich ? richHtml(c?.html) : c?.text?.trim();
       if (v) out[key] = v;
     }
     return out;
