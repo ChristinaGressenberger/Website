@@ -462,8 +462,11 @@ a.workshop-card:hover{ border-color: var(--coral); }
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 1.25rem;
-  margin: 2rem 0 .8rem;
+  margin: 4rem 0 .8rem;
 }
+/* no extra space above the very first header (plain body or first paragraph of a paragraph collection) */
+.service-copy > h2:first-child,
+.service-copy > .copy-paragraph:first-child > h2:first-child{ margin-top: 0; }
 .service-copy ul{
   margin: 0 0 1.4rem;
   text-align: left;
