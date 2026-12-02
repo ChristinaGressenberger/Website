@@ -329,7 +329,7 @@ a.workshop-card:hover{ border-color: var(--coral); }
   font-size: 70px;
 }
 @media (min-width: 761px){
-  .service .split-text h1{ font-size: 85px; }
+  .service .split-text h1{ font-size: 90px; }
 }
 
 .lead-quote{
@@ -378,7 +378,7 @@ a.workshop-card:hover{ border-color: var(--coral); }
   line-height: .95;
 }
 @media (min-width: 761px){
-  .project-title{ font-size: 85px; }
+  .project-title{ font-size: 90px; }
 }
 
 /* PROJECT CAROUSEL (portfolio pages) */
